@@ -3,15 +3,15 @@
 packet header | packet stream
 ---|---
 int | PacketStream
-PacketStream ÀÇ Å©±â | º¸³»´Â µ¥ÀÌÅÍµé 
+PacketStream ì˜ í¬ê¸° | ë³´ë‚´ëŠ” ë°ì´í„°ë“¤ 
 ## packet stream : packet in PacketStreamQueue
 packet type | contents
 ---|---
 PType | std::stringstream 
-packetÀÇ type | request¿¡ µû¸¥ data. element °£ÀÇ boundary´Â delimiter »ç¿ëÇØ ±¸ºĞ
+packetì˜ type | requestì— ë”°ë¥¸ data. element ê°„ì˜ boundaryëŠ” delimiter ì‚¬ìš©í•´ êµ¬ë¶„
 ## request : request which is disassembled from packet 
 
-# Sending   // rev sending process °¡ ¾î¶»°Ô ÀÏ¾î³ª´ÂÁö..
+# Sending   // rev sending process ê°€ ì–´ë–»ê²Œ ì¼ì–´ë‚˜ëŠ”ì§€..
 ## Schema
 1. (some request occurs)
 1. 
@@ -23,11 +23,11 @@ packetÀÇ type | request¿¡ µû¸¥ data. element °£ÀÇ boundary´Â delimiter »ç¿ëÇØ ±¸
 # Receiving
 ## Schema
 1. (packet arrives to tcp (internal) buffer.) >> Data form : byte stream
-1. byte stream¿¡¼­ packet header extracting & interpreting ÇÏ¿© Á¤ÇØÁø ¹ÙÀÌÆ®¸¸Å­ tcp (internal) buffer¿¡¼­ bytestreamÀ» ÀĞ¾î¿Â ÈÄ, packet streamÀ¸·Î ¹Ù²ã PacketStreamQueue class¿¡ ³ÖÀ½ >> Data form : PacketStream
-1. packet stream¿¡¼­ packet type extracting & interpreting ÇÏ¿© packet type°ú stringstreamÀ» RequestHandling class¿¡ ³ÖÀ½. >> Data form : RequestHandling
-1. request Ã³¸®
+1. byte streamì—ì„œ packet header extracting & interpreting í•˜ì—¬ ì •í•´ì§„ ë°”ì´íŠ¸ë§Œí¼ tcp (internal) bufferì—ì„œ bytestreamì„ ì½ì–´ì˜¨ í›„, packet streamìœ¼ë¡œ ë°”ê¿” PacketStreamQueue classì— ë„£ìŒ >> Data form : PacketStream
+1. packet streamì—ì„œ packet type extracting & interpreting í•˜ì—¬ packet typeê³¼ stringstreamì„ RequestHandling classì— ë„£ìŒ. >> Data form : RequestHandling
+1. request ì²˜ë¦¬
 
-## Specification    //rev specification. °¢ ÇÁ·Î¼¼½º¿¡¼­ ¼öÇàµÇ´Â ÀÛ¾÷µéÀ» ÇÔ¼ö·Î Á¤¸®
+## Specification    //rev specification. ê° í”„ë¡œì„¸ìŠ¤ì—ì„œ ìˆ˜í–‰ë˜ëŠ” ì‘ì—…ë“¤ì„ í•¨ìˆ˜ë¡œ ì •ë¦¬
 ### 
 ### deserializing process
-packet streamÀº PacketStreamQueue object¿¡ º¸°üµÇ¾î ÀÖÀ½.
+packet streamì€ PacketStreamQueue objectì— ë³´ê´€ë˜ì–´ ìˆìŒ.
